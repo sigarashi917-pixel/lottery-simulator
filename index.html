@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝くじシミュレーター</title>
+<meta name="claude:search" content="宝くじを何回も買い続けたらどうなるかを試せる宝くじシミュレーター（宝くじ当せん確率シミュレーション）。数字選択式、3桁・4桁の数字当て、3×3ビンゴ、組と番号の大型くじを、赤い抽せん会ステージで1〜100倍速の自動抽せん。購入額・当せん金・収支の推移グラフと、等級別の当たる確率・期待値・還元率、よくある質問を表示する。">
+<meta name="description" content="宝くじを何回も買い続けたらどうなるかを試せる無料の宝くじシミュレーター。数字選択式・3桁/4桁の数字当て・ビンゴ・大型くじの当たる確率、期待値、還元率を、1〜100倍速の自動抽せんと収支グラフで体験できます。">
+<meta name="keywords" content="宝くじ,シミュレーター,宝くじ シミュレーション,当たる確率,1等 確率,期待値,還元率,数字選択式,ビンゴ,抽せん">
+<meta property="og:type" content="website"><meta property="og:title" content="宝くじシミュレーター｜当たる確率と収支を1〜100倍速で体験">
+<meta property="og:description" content="宝くじを何回も買い続けたらどうなるかを試せる無料の宝くじシミュレーター。数字選択式・3桁/4桁の数字当て・ビンゴ・大型くじの当たる確率、期待値、還元率を、1〜100倍速の自動抽せんと収支グラフで体験できます。"><meta property="og:url" content="https://sigarashi917-pixel.github.io/lottery-simulator/"><meta property="og:image" content="https://sigarashi917-pixel.github.io/lottery-simulator/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sigarashi917-pixel.github.io/lottery-simulator/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23c8102e%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23fff%22/%3E%3Ctext x=%2232%22 y=%2239%22 font-size=%2220%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22%23c8102e%22%3E7%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "宝くじシミュレーター", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "description": "宝くじを何回も買い続けたらどうなるかを試せる無料の宝くじシミュレーター。数字選択式・3桁/4桁の数字当て・ビンゴ・大型くじの当たる確率、期待値、還元率を、1〜100倍速の自動抽せんと収支グラフで体験できます。"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "宝くじの1等が当たる確率はどれくらい？", "acceptedAnswer": {"@type": "Answer", "text": "形式によって大きく違います。このページの計算では、43から6個を選ぶ形式が1/6,096,454、37から7個が1/10,295,472、31から5個が1/169,911、3桁の数字当て（ストレート）が1/1,000、4桁が1/10,000、3×3ビンゴが1/390,625、2000万枚から1本の大型くじが1/20,000,000です。"}}, {"@type": "Question", "name": "1等が当たるまで買い続けると、いくらかかる？", "acceptedAnswer": {"@type": "Answer", "text": "平均すると、43から6個の形式（1口200円）でおよそ12億円、大型くじ（1枚300円）でおよそ60億円分を買う計算です。毎週1口ずつなら、43から6個の形式で平均約11万7千年かかります。"}}, {"@type": "Question", "name": "宝くじの還元率・期待値は？", "acceptedAnswer": {"@type": "Answer", "text": "このページの目安の賞金では、1口あたりの期待値は購入額のおよそ4〜5割です。各形式のタブを選ぶと、等級ごとの確率・賞金と、1口あたりの期待値・還元率を表で確認できます。"}}, {"@type": "Question", "name": "このシミュレーターでできることは？", "acceptedAnswer": {"@type": "Answer", "text": "番号を選んで（またはおまかせで）同じ番号やクイックピックで買い続け、1倍速から100倍速まで自動で抽せんできます。購入額、当せん金、収支、回収率、収支の推移グラフ、抽せん履歴がその場で更新されます。予算の上限や1等で止める設定もあります。"}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  遊び心のある抽せん会。でも数字は正確に
+   IDEA   テレビの抽せん会ステージ：赤い幕、並ぶ抽せん球、当せん番号の掲示板
+   PICTURE 大きな立体の抽せん球が速度に合わせて飛び出し、自分の番号と照合される
+   COLOUR 深紅の幕 #c8102e、金 #ffc626、白い掲示板、収支は赤/緑
+   TYPE   M PLUS Rounded 1c 800（数字・見出し）＋ Noto Sans JP
+   LAYOUT PC：ステージ左に抽せん結果、右に操作パネル。下に成績・推移・確率表・履歴。スマホは縦積み */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141114);--ink:light-dark(#1d1418,#f4ecef);--mut:light-dark(#6b5a61,#b6a5ac);--panel:light-dark(#fff4f5,#221a1e);--line:light-dark(#efd6db,#3b2b31);--red:#c8102e;--red2:light-dark(#9e0b23,#6d0918);--gold:#ffc626;--plus:light-dark(#0b8a4a,#3fd68a);--minus:light-dark(#c8102e,#ff6b7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num,.ball,.big{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--red);color:#fff;padding-bottom:0}
+.top h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+.top p{margin:0 0 18px;opacity:.92;max-width:62ch}
+.top .disc{margin:-8px 0 18px;font-size:13px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font:700 16px "Noto Sans JP",sans-serif;background:var(--red2);color:#fff;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#3a1d00}
+.tabs small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.stage{background:linear-gradient(var(--red2),var(--red2)) top/100% 10px no-repeat,radial-gradient(120% 90% at 30% 0,#e0213f,#7d0719);color:#fff}
+.stg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.board{background:#fff;color:#1d1418;border-radius:20px;padding:clamp(16px,2.4vw,28px);box-shadow:0 10px 0 #5c0412}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bh h2{margin:0;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em}
+.bh span{color:#6b5a61;font-size:14px}
+.balls{display:flex;flex-wrap:wrap;gap:clamp(6px,1.2vw,12px);align-items:center;margin:18px 0 6px;min-height:76px}
+.ball{--c:#c8102e;width:clamp(46px,6.4vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(19px,2.6vw,28px);background:radial-gradient(circle at 34% 28%,#ffffffcc 0 9%,transparent 10%),radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 60%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 50%,#000),0 8px 14px #0003;animation:pop var(--d,.5s) cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--dl,0s);text-shadow:0 1px 2px #0005}
+.ball.b{outline:4px solid var(--gold);outline-offset:2px}
+.bwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:16px 0 4px}
+.bcard{display:grid;grid-template-columns:repeat(3,auto);gap:8px;padding:12px;border-radius:16px;background:#fff6d6;border:2px solid #f0d27a}
+.bfree{width:clamp(46px,6.4vw,68px);aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--red);color:#fff;font:800 14px "M PLUS Rounded 1c",sans-serif}
+.bpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bpick .bfree{width:auto;aspect-ratio:auto;min-height:44px}
+@media(max-width:480px){.bwrap{grid-template-columns:minmax(0,1fr)}}
+.plus{font:800 22px "M PLUS Rounded 1c",sans-serif;color:#9a8a90;padding:0 2px}
+@keyframes pop{from{transform:translateY(-40px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+.jt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;margin:16px 0 4px;padding:16px 20px;border-radius:14px;background:repeating-linear-gradient(135deg,#fff6d6 0 12px,#fff0c2 12px 24px);border:2px dashed #d4a20a;animation:pop var(--d,.5s) both}
+.jt .big{font-size:clamp(28px,4.6vw,46px);font-weight:800;color:#a00c24;white-space:nowrap;letter-spacing:-.01em}
+.jt small{color:#6b5a61;font-size:14px}
+.subw{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#4a3a40;margin-top:6px}
+.subw b{font-family:"M PLUS Rounded 1c",sans-serif;font-size:17px;color:#1d1418}
+.res{margin:14px 0 10px;padding:10px 14px;border-radius:12px;background:#f6eef0;font-weight:700;min-height:46px}
+.res.hit{background:#fff3c4}.res.jack{background:var(--gold);animation:flash .8s 3}
+@keyframes flash{50%{background:#fff}}
+.tk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tk li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:#faf6f7;font-size:14px}
+.tk li.w{background:#fff3c4}
+.tk .lab{color:#6b5a61}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{min-width:30px;height:30px;padding:0 6px;border-radius:15px;display:grid;place-items:center;font:800 15px "M PLUS Rounded 1c",sans-serif;background:#eee5e8;color:#4a3a40}
+.chip.m{background:#c8102e;color:#fff}.chip.bm{background:#fff;color:#8a5b00;box-shadow:inset 0 0 0 3px var(--gold)}
+.rk{font-weight:700;white-space:nowrap}.rk.n{color:#9a8a90;font-weight:400}
+.more{color:#6b5a61;font-size:14px;margin:6px 0 0}
+.ctrl{background:var(--bg);color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:16px;box-shadow:0 10px 0 #5c0412}
+.ctrl h3{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:700}
+.spd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.spd label{display:flex;align-items:center;gap:4px;font:800 22px "M PLUS Rounded 1c",sans-serif;color:var(--red)}
+#spN{width:5.2em;min-height:40px;font:800 20px "M PLUS Rounded 1c",sans-serif;color:var(--red);text-align:right;padding:0 6px}
+#spR{width:100%;min-height:36px;padding:0;border:0;accent-color:var(--red);background:transparent;margin:2px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--red);border-radius:14px;overflow:hidden;border:2px solid var(--red)}
+.seg button{border:0;min-height:44px;font:800 18px "M PLUS Rounded 1c",sans-serif;background:var(--bg);color:var(--red);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.go{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.btn{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer;padding:0 10px}
+.btn.pri{background:var(--gold);border-color:#d4a20a;color:#3a1d00;font-size:18px}
+.btn:hover{filter:brightness(1.05)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,select{font:16px "Noto Sans JP",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.chk input{width:22px;min-height:22px;accent-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:4px}
+.grid button{aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px "M PLUS Rounded 1c",sans-serif;cursor:pointer;padding:0;min-height:36px}
+.grid button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pk{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:14px}
+.pk .btns{display:flex;gap:6px}.pk .btn{min-height:36px;font-size:13px}
+.note{font-size:13px;color:var(--mut);margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stats div{background:var(--bg);padding:14px 16px}
+.stats div>span{display:block;font-size:13px;color:var(--mut)}
+.stats b{font:800 clamp(20px,2.4vw,28px) "M PLUS Rounded 1c",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--plus)}.dn{color:var(--minus)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:28px}
+h2.sec{font-size:22px;margin:0 0 10px;letter-spacing:-.01em}
+.fig{position:relative;min-height:300px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Noto Sans JP",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hot td{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.hist{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.hist td{font-size:14px}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:4px 32px}
+.faq h2{grid-column:1/-1}
+.faq h3{font-size:17px;margin:14px 0 4px}
+.faq p{margin:0;max-width:70ch}
+.foot{color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+@media(max-width:860px){.stg,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.go{grid-template-columns:1fr 1fr}.go .pri{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.ball,.jt,.res.jack{animation:none}}
+</style></head><body>
+<header class="band top"><div class="wrap">
+<h1>宝くじシミュレーター</h1>
+<p>番号を選んで、何回でも買い続けてみる。1倍速から100倍速まで、好きな速さで抽せんが進み、収支と当せん回数がその場で積み上がります。</p>
+<p class="disc">非公式の練習用シミュレーターです。実在の宝くじの販売・運営団体とは関係がなく、ここで実際に購入したり賞金を受け取ったりすることはできません。</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+</div></header>
+<section class="band stage"><div class="wrap stg">
+<div class="board" aria-live="polite">
+<div class="bh"><h2 id="drawNo">第0回 抽せん</h2><span id="gameInfo"></span></div>
+<div id="win"></div>
+<div class="res" id="res">スタートを押すと抽せんが始まります</div>
+<ul class="tk" id="tk"></ul><p class="more" id="more"></p>
+</div>
+<div class="ctrl">
+<div><div class="spd"><h3>抽せん速度（1〜100倍）</h3><label><input type="number" id="spN" min="1" max="100" step="0.5" value="1" inputmode="decimal" aria-label="倍速を入力">×</label></div><input type="range" id="spR" min="1" max="100" step="0.5" value="1" aria-label="抽せん速度"><div class="seg" id="speed"><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="3">3×</button><button data-s="5">5×</button><button data-s="10">10×</button><button data-s="20">20×</button><button data-s="50">50×</button><button data-s="100">100×</button></div></div>
+<div class="go"><button class="btn pri" id="run">▶ スタート</button><button class="btn" id="one">1回</button><button class="btn" id="hund">100回一気</button></div>
+<div class="row">
+<label>1回の購入数<select id="cnt"></select></label>
+<label>番号の選び方<select id="mode"><option value="fixed">同じ番号で買い続ける</option><option value="qp">毎回クイックピック</option></select></label>
+</div>
+<div id="pick"></div>
+<div class="row">
+<label>予算（円・0で無制限）<input id="budget" type="number" inputmode="numeric" min="0" step="1000" value="0"></label>
+<label class="chk" style="align-self:end;min-height:44px"><input type="checkbox" id="stop1" checked>1等が出たら停止</label>
+</div>
+<button class="btn" id="reset">成績をリセット</button>
+</div>
+</div></section>
+<main class="band"><div class="wrap">
+<div class="stats" id="stats"></div>
+<div class="two">
+<div><h2 class="sec" id="chartT">収支の推移</h2><div class="fig"><svg id="chart" role="img" aria-label="累計収支の推移グラフ"></svg></div></div>
+<div><h2 class="sec">等級と確率</h2><div class="scroll"><table class="stack" id="prize"></table></div></div>
+</div>
+<h2 class="sec" style="margin-top:28px">抽せん履歴（直近50回）</h2>
+<div class="hist"><table class="stack" id="hist"></table></div>
+<section class="faq"><h2 class="sec" style="margin-top:28px">よくある質問</h2><div><h3>宝くじの1等が当たる確率はどれくらい？</h3><p>形式によって大きく違います。このページの計算では、43から6個を選ぶ形式が1/6,096,454、37から7個が1/10,295,472、31から5個が1/169,911、3桁の数字当て（ストレート）が1/1,000、4桁が1/10,000、3×3ビンゴが1/390,625、2000万枚から1本の大型くじが1/20,000,000です。</p></div><div><h3>1等が当たるまで買い続けると、いくらかかる？</h3><p>平均すると、43から6個の形式（1口200円）でおよそ12億円、大型くじ（1枚300円）でおよそ60億円分を買う計算です。毎週1口ずつなら、43から6個の形式で平均約11万7千年かかります。</p></div><div><h3>宝くじの還元率・期待値は？</h3><p>このページの目安の賞金では、1口あたりの期待値は購入額のおよそ4〜5割です。各形式のタブを選ぶと、等級ごとの確率・賞金と、1口あたりの期待値・還元率を表で確認できます。</p></div><div><h3>このシミュレーターでできることは？</h3><p>番号を選んで（またはおまかせで）同じ番号やクイックピックで買い続け、1倍速から100倍速まで自動で抽せんできます。購入額、当せん金、収支、回収率、収支の推移グラフ、抽せん履歴がその場で更新されます。予算の上限や1等で止める設定もあります。</p></div></section>
+<p class="foot">各形式の賞金は過去の平均的な水準をもとにした目安の固定額で、実際の宝くじ（数字選択式は配当が毎回変動）とは異なります。キャリーオーバーは扱いません。乱数による非公式のシミュレーションで、各形式の名前はこのページ独自のものです。表示される確率は計算上の値ですが、当せんを保証したり購入をすすめたりするものではありません。ページを開くと、今の設定で1年分（52回）買った結果から始まります。</p>
+</div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const yen=n=>(n<0?'−':n>0?'+':'')+Math.abs(Math.round(n)).toLocaleString('ja-JP')+'円';
+const yenA=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const jp=n=>n>=1e8?(n/1e8).toLocaleString('ja-JP',{maximumFractionDigits:2})+'億円':n>=1e4?(n/1e4).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円':n.toLocaleString('ja-JP')+'円';
+const odds=p=>p<=0?'—':p>=0.1?(p*100).toFixed(1)+'%':'1/'+Math.round(1/p).toLocaleString('ja-JP');
+const ballC=n=>`hsl(${(n*47)%360} 68% 44%)`;
+const sample=(max,k)=>{const a=[];while(a.length<k){const x=1+rnd(max);if(!a.includes(x))a.push(x)}return a.sort((x,y)=>x-y)};
+const perms=d=>{let f=x=>x<2?1:x*f(x-1);const c={};d.forEach(x=>c[x]=(c[x]||0)+1);return Object.values(c).reduce((r,v)=>r/f(v),f(d.length))};
+
+const BC=[0,1,2,3,5,6,7,8],BL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function lines(h){const g=Array(9).fill(false);g[4]=true;BC.forEach((c,i)=>g[c]=!!h[i]);return BL.filter(x=>x.every(c=>g[c])).length}
+const bingoNums=()=>BC.map((_,i)=>i*5+1+rnd(5));
+const G={
+ loto6:{name:'6数字選択',sub:'43から6個',kind:'loto',max:43,pick:6,bn:1,price:200,cnts:[1,2,3,5,10,20,50],ranks:[
+  {r:'1等',c:'6個一致',p:2e8,f:(m,b)=>m==6},{r:'2等',c:'5個＋ボーナス',p:1e7,f:(m,b)=>m==5&&b>0},{r:'3等',c:'5個一致',p:3e5,f:(m,b)=>m==5&&!b},{r:'4等',c:'4個一致',p:6800,f:m=>m==4},{r:'5等',c:'3個一致',p:1000,f:m=>m==3}]},
+ loto7:{name:'7数字選択',sub:'37から7個',kind:'loto',max:37,pick:7,bn:2,price:300,cnts:[1,2,3,5,10,20,50],ranks:[
+  {r:'1等',c:'7個一致',p:6e8,f:m=>m==7},{r:'2等',c:'6個＋ボーナス',p:7.3e6,f:(m,b)=>m==6&&b>0},{r:'3等',c:'6個一致',p:7.3e5,f:(m,b)=>m==6&&!b},{r:'4等',c:'5個一致',p:9100,f:m=>m==5},{r:'5等',c:'4個一致',p:1400,f:m=>m==4},{r:'6等',c:'3個＋ボーナス',p:1000,f:(m,b)=>m==3&&b>0}]},
+ mini:{name:'5数字選択',sub:'31から5個',kind:'loto',max:31,pick:5,bn:1,price:200,cnts:[1,2,3,5,10,20,50],ranks:[
+  {r:'1等',c:'5個一致',p:1e7,f:m=>m==5},{r:'2等',c:'4個＋ボーナス',p:1.5e5,f:(m,b)=>m==4&&b>0},{r:'3等',c:'4個一致',p:1e4,f:(m,b)=>m==4&&!b},{r:'4等',c:'3個一致',p:1000,f:m=>m==3}]},
+ n3:{name:'3桁ナンバー',sub:'3桁の数字',kind:'num',dg:3,price:200,st:9e4,cnts:[1,2,3,5,10,20,50]},
+ n4:{name:'4桁ナンバー',sub:'4桁の数字',kind:'num',dg:4,price:200,st:9e5,cnts:[1,2,3,5,10,20,50]},
+ bingo:{name:'3×3ビンゴ',sub:'3×3・8マス',kind:'bingo',price:200,cnts:[1,2,3,5,10,20,50],ranks:[
+  {r:'1等',c:'8ライン（全マス）',p:5.5e6,l:8},{r:'2等',c:'6ライン',p:1.5e5,l:6},{r:'3等',c:'5ライン',p:3e4,l:5},{r:'4等',c:'4ライン',p:1e4,l:4},{r:'5等',c:'3ライン',p:3000,l:3},{r:'6等',c:'2ライン',p:1000,l:2},{r:'7等',c:'1ライン',p:200,l:1}]},
+ jumbo:{name:'大型くじ',sub:'組と番号・1枚300円',kind:'jumbo',price:300,ng:200,N:1e5,cnts:[10,20,30,50,100,300],ranks:[
+  {r:'1等',c:'組・番号一致',p:7e8,q:1},{r:'前後賞',c:'1等の前後の番号',p:1.5e8,q:2},{r:'組違い賞',c:'1等と番号一致・組違い',p:1e5,q:199},{r:'2等',c:'組・番号一致（4本）',p:1e7,q:4},{r:'3等',c:'組下1桁・番号一致',p:1e6,q:20},{r:'4等',c:'番号下4桁',p:5e4,q:2000},{r:'5等',c:'番号下3桁',p:1e4,q:2e4},{r:'6等',c:'番号下2桁',p:3000,q:2e5},{r:'7等',c:'番号下1桁',p:300,q:2e6}]}
+};
+for(const g of Object.values(G)){
+ if(g.kind=='loto'){const T=C(g.max,g.pick),o=g.max-g.pick-g.bn;g.ranks.forEach(k=>{let s=0;for(let m=0;m<=g.pick;m++)for(let b=0;b<=g.bn&&m+b<=g.pick;b++)if(k.f(m,b))s+=C(g.pick,m)*C(g.bn,b)*C(o,g.pick-m-b);k.pr=s/T})}
+ if(g.kind=='num'){const T=10**g.dg,pm=g.dg==3?6:24;g.ranks=[{r:'ストレート',c:'数字と並び順が一致',p:g.st,pr:1/T},{r:'ボックス',c:'並び順は問わず一致（数字が全部違う場合）',p:Math.round(g.st/pm),pr:pm/T}]}
+ if(g.kind=='jumbo'){g.ranks.forEach(k=>k.pr=k.q/(g.ng*g.N))}
+ if(g.kind=='bingo'){const P={};for(let m=0;m<256;m++){let k=0;const h=[];for(let i=0;i<8;i++){h.push(m>>i&1);k+=m>>i&1}const l=lines(h);P[l]=(P[l]||0)+.2**k*.8**(8-k)}g.ranks.forEach(k=>k.pr=P[k.l]||0)}
+}
+
+let st={game:'loto6',speed:1,cnt:1,mode:'fixed',budget:0,stop1:true,ntype:'S',jtype:'ren',manual:[],digits:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('lotsim')||'{}'))}catch(e){}
+if(!G[st.game])st.game='loto6';
+st.speed=Math.min(100,Math.max(1,Math.round((+st.speed||1)*2)/2));
+const save=()=>{try{localStorage.setItem('lotsim',JSON.stringify(st))}catch(e){}};
+let S,fixedT=null,timer=null,running=false,last=null;
+const fresh=()=>({draws:0,spent:0,won:0,best:0,cnt:[],series:[0],hist:[]});
+
+function qp(g){
+ if(g.kind=='loto')return{n:sample(g.max,g.pick)};
+ if(g.kind=='num')return{d:Array.from({length:g.dg},()=>rnd(10)),t:st.ntype};
+ if(g.kind=='bingo')return{b:bingoNums()};
+}
+function jumboSet(n){const out=[];while(out.length<n){
+ if(st.jtype=='ren'){const gr=1+rnd(G.jumbo.ng),base=1e5+rnd(1e4)*10;for(let i=0;i<10&&out.length<n;i++)out.push({g:gr,n:base+i})}
+ else{const ds=[...Array(10).keys()];for(let i=0;i<10&&out.length<n;i++)out.push({g:1+rnd(G.jumbo.ng),n:1e5+rnd(1e4)*10+ds[i]})}}return out}
+function manualT(g){
+ if(g.kind=='loto'&&st.manual.length==g.pick)return{n:[...st.manual].sort((a,b)=>a-b)};
+ if(g.kind=='num'&&new RegExp(`^\\d{${g.dg}}$`).test(st.digits))return{d:[...st.digits].map(Number),t:st.ntype};
+ if(g.kind=='bingo'&&st.manual.length==8&&st.manual.every(x=>x))return{b:[...st.manual]};
+ return null;
+}
+function makeTickets(){
+ const g=G[st.game];
+ if(g.kind=='jumbo')return jumboSet(st.cnt);
+ const a=[];const m=st.mode=='fixed'?manualT(g):null;if(m)a.push(m);
+ while(a.length<st.cnt)a.push(qp(g));return a;
+}
+function tickets(){
+ if(st.mode=='qp')return makeTickets();
+ if(!fixedT||fixedT.length!=st.cnt)fixedT=makeTickets();
+ return fixedT;
+}
+function drawWin(g){
+ if(g.kind=='loto'){const all=sample(g.max,g.pick+g.bn),sh=all.sort(()=>Math.random()-.5);return{m:sh.slice(0,g.pick).sort((a,b)=>a-b),b:sh.slice(g.pick).sort((a,b)=>a-b)}}
+ if(g.kind=='num')return{d:Array.from({length:g.dg},()=>rnd(10))};
+ if(g.kind=='bingo')return{b:bingoNums()};
+ const p=()=>({g:1+rnd(g.ng),n:1e5+rnd(g.N)});
+ return{one:p(),two:[p(),p(),p(),p()],three:p(),d4:rnd(1e4),d3:rnd(1e3),d2:rnd(100),d1:rnd(10)};
+}
+function judge(g,t,w){
+ if(g.kind=='loto'){const m=t.n.filter(x=>w.m.includes(x)).length,b=t.n.filter(x=>w.b.includes(x)).length;const i=g.ranks.findIndex(k=>k.f(m,b));return{i,p:i<0?0:g.ranks[i].p}}
+ if(g.kind=='num'){const s=t.d.join('')==w.d.join('');if(t.t=='S')return s?{i:0,p:g.st}:{i:-1,p:0};
+  const box=[...t.d].sort().join('')==[...w.d].sort().join('');return box?{i:1,p:Math.round(g.st/perms(t.d))}:{i:-1,p:0}}
+ if(g.kind=='bingo'){const l=lines(t.b.map((x,i)=>x==w.b[i])),i=g.ranks.findIndex(k=>k.l==l);return{i,p:i<0?0:g.ranks[i].p,l}}
+ const o=w.one,n=t.n;let i=-1;
+ if(t.g==o.g&&n==o.n)i=0;else if(t.g==o.g&&Math.abs(n-o.n)==1)i=1;else if(n==o.n)i=2;else if(w.two.some(x=>x.g==t.g&&x.n==n))i=3;
+ else if(t.g%10==w.three.g%10&&n==w.three.n)i=4;else if(n%1e4==w.d4)i=5;else if(n%1e3==w.d3)i=6;else if(n%100==w.d2)i=7;else if(n%10==w.d1)i=8;
+ return{i,p:i<0?0:g.ranks[i].p};
+}
+function wtxt(g,w){
+ if(g.kind=='loto')return w.m.join(' ')+'（B '+w.b.join(' ')+'）';
+ if(g.kind=='num')return w.d.join('');
+ if(g.kind=='bingo')return w.b.join(' ');
+ return `${w.one.g}組${w.one.n}番`;
+}
+function step(){
+ const g=G[st.game],T=tickets(),cost=g.price*T.length;
+ if(st.budget>0&&S.spent+cost>st.budget){stop('予算に達したので停止しました');return false}
+ const w=drawWin(g),R=T.map(t=>judge(g,t,w));
+ let won=0,top=-1;R.forEach(r=>{if(r.i>=0){S.cnt[r.i]=(S.cnt[r.i]||0)+1;won+=r.p;if(top<0||r.i<top)top=r.i}});
+ S.draws++;S.spent+=cost;S.won+=won;S.best=Math.max(S.best,...R.map(r=>r.p));S.series.push(S.won-S.spent);
+ S.hist.unshift({no:S.draws,w:wtxt(g,w),top:top<0?'はずれ':g.ranks[top].r,net:won-cost,hot:top==0});if(S.hist.length>50)S.hist.pop();
+ last={g,w,T,R,won,cost,top};
+ if(top==0&&st.stop1){stop('1等当せん！自動抽せんを停止しました');return 'jack'}
+ return true;
+}
+const cycle=()=>1800/st.speed;
+function tick(){const n=Math.max(1,Math.round(40/cycle()));let r=true;for(let i=0;i<n&&r===true;i++)r=step();renderAll(true);if(r===true&&running)timer=setTimeout(tick,cycle()*n)}
+function start(){if(running)return stop();running=true;$('#run').textContent='❚❚ 一時停止';tick()}
+function stop(msg){running=false;clearTimeout(timer);$('#run').textContent='▶ スタート';if(msg)note=msg}
+let note='';
+
+function renderBoard(anim){
+ const g=G[st.game];$('#drawNo').textContent=`第${S.draws}回 抽せん`;
+ $('#gameInfo').textContent=`${g.name}・1口${g.price}円・${st.speed}倍速`;
+ const d=anim?(0.55/st.speed):0,gap=anim?(0.16/st.speed):0;
+ const bl=(v,i,c,cls='')=>`<div class="ball ${cls}" style="--c:${c};--d:${d}s;--dl:${(i*gap).toFixed(2)}s">${v}</div>`;
+ if(!last){$('#win').innerHTML=`<div class="balls">${Array.from({length:g.kind=='loto'?g.pick:g.kind=='num'?g.dg:g.kind=='bingo'?8:6},(_,i)=>bl('?',i,'#b9a9ae')).join('')}</div>`;$('#res').textContent=note||'スタートを押すと抽せんが始まります';$('#res').className='res';renderTk(g,makePreview(g),null);return}
+ const w=last.w;let h='';
+ if(g.kind=='loto')h=`<div class="balls">${w.m.map((n,i)=>bl(n,i,ballC(n))).join('')}<span class="plus">＋</span>${w.b.map((n,i)=>bl(n,i+g.pick,ballC(n),'b')).join('')}</div><p class="note" style="color:#6b5a61">金の枠はボーナス数字</p>`;
+ else if(g.kind=='num')h=`<div class="balls">${w.d.map((n,i)=>bl(n,i,ballC(n*4+3))).join('')}</div>`;
+ else if(g.kind=='bingo'){const t0=last.T[0],cell=c=>{if(c==4)return`<div class="bfree">FREE</div>`;const i=BC.indexOf(c);return bl(w.b[i],i,ballC(w.b[i]),t0&&t0.b[i]==w.b[i]?'b':'')};
+  h=`<div class="bwrap"><div class="bcard">${[0,1,2,3,4,5,6,7,8].map(cell).join('')}</div><p class="note" style="color:#6b5a61">当せん数字の並び。金の枠はA口目と一致したマス${last.R[0]?`（A口目 ${last.R[0].l}ライン）`:''}。各マスは左上から1〜5、6〜10…36〜40から1つずつ選ばれます。</p></div>`}
+ else h=`<div class="jt" style="--d:${d}s"><small>1等</small><span class="big">${w.one.g}組 ${w.one.n}番</span></div><div class="subw"><span>2等 <b>${w.two.map(x=>x.g+'組'+x.n).join('・')}</b></span><span>3等 <b>各組下1桁${w.three.g%10}・${w.three.n}</b></span><span>4等 <b>下4桁 ${String(w.d4).padStart(4,'0')}</b></span><span>5等 <b>${String(w.d3).padStart(3,'0')}</b></span><span>6等 <b>${String(w.d2).padStart(2,'0')}</b></span><span>7等 <b>${w.d1}</b></span></div>`;
+ $('#win').innerHTML=h;
+ const r=$('#res');const hits={};last.R.forEach(x=>{if(x.i>=0)hits[x.i]=(hits[x.i]||0)+1});
+ const ht=Object.keys(hits).map(Number).sort((a,b)=>a-b).map(i=>`${g.ranks[i].r}×${hits[i]}`).join('・');
+ r.textContent=(note?note+'　':'')+(ht?`当せん：${ht}（${yenA(last.won)}）／購入 ${yenA(last.cost)}`:`今回ははずれ（購入 ${yenA(last.cost)}）`);
+ r.className='res'+(last.top==0?' jack':ht?' hit':'');
+ renderTk(g,last.T,last);
+}
+function makePreview(g){return g.kind=='jumbo'?(fixedT&&st.mode=='fixed'?fixedT:[]):(st.mode=='fixed'?tickets():[])}
+function renderTk(g,T,L){
+ const show=T.slice(0,g.kind=='jumbo'?6:5);
+ $('#tk').innerHTML=show.map((t,i)=>{
+  const r=L?L.R[i]:null,rk=r&&r.i>=0?`<span class="rk">${g.ranks[r.i].r}${g.kind=='bingo'?`（${r.l}L）`:''} ${jp(r.p)}</span>`:`<span class="rk n">${L?'はずれ':'未抽せん'}</span>`;
+  let c='';
+  if(g.kind=='loto')c=t.n.map(n=>`<span class="chip ${L&&L.w.m.includes(n)?'m':L&&L.w.b.includes(n)?'bm':''}">${n}</span>`).join('');
+  else if(g.kind=='bingo')c=t.b.map((n,j)=>`<span class="chip ${L&&L.w.b[j]==n?'m':''}">${n}</span>`).join('');
+  else if(g.kind=='num')c=t.d.map((n,j)=>`<span class="chip ${L&&(t.t=='S'?L.w.d[j]==n:r&&r.i>=0)?'m':''}">${n}</span>`).join('')+`<span class="lab" style="align-self:center;margin-left:6px">${t.t=='S'?'ストレート':'ボックス'}</span>`;
+  else c=`<span class="chip">${t.g}組</span><span class="chip ${r&&r.i>=0?'m':''}">${t.n}</span>`;
+  return `<li class="${r&&r.i>=0?'w':''}"><span class="lab">${g.kind=='jumbo'?'':String.fromCharCode(65+i)}${g.kind=='jumbo'?i+1+'枚':''}</span><div class="chips">${c}</div>${rk}</li>`}).join('');
+ const rest=T.length-show.length,wr=L?L.R.slice(show.length).filter(x=>x.i>=0).length:0;
+ $('#more').textContent=T.length?(rest>0?`ほか ${rest}${g.kind=='jumbo'?'枚':'口'}${L?`（うち当せん ${wr}）`:''}`:''):st.mode=='qp'?'毎回クイックピックで買います':'';
+}
+function renderStats(){
+ const net=S.won-S.spent,rr=S.spent?S.won/S.spent*100:0;
+ const it=[['抽せん回数',S.draws.toLocaleString('ja-JP')+'回'],['購入額',yenA(S.spent)],['当せん金',yenA(S.won)],['収支',`<span class="${net>=0?'up':'dn'}">${yen(net)}</span>`],['回収率',`<span class="${rr>=100?'up':''}">${rr.toFixed(1)}%</span>`],['最高当せん',S.best?jp(S.best):'—']];
+ $('#stats').innerHTML=it.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+}
+function renderPrize(){
+ const g=G[st.game];let ev=0;if(g.kind=='num')ev=g.ranks[0].p*g.ranks[0].pr;else g.ranks.forEach(k=>ev+=k.p*k.pr);
+ $('#prize').innerHTML=`<thead><tr><th>等級</th><th>条件</th><th class="r">確率</th><th class="r">賞金（目安）</th><th class="r">当せん</th></tr></thead><tbody>${g.ranks.map((k,i)=>`<tr class="${S.cnt[i]?'hot':''}"><td data-l="等級"><b>${k.r}</b></td><td data-l="条件">${k.c}</td><td class="r" data-l="確率">${odds(k.pr)}</td><td class="r" data-l="賞金">${jp(k.p)}</td><td class="r" data-l="当せん">${(S.cnt[i]||0).toLocaleString('ja-JP')}回</td></tr>`).join('')}<tr><td data-l="期待値" colspan="5" style="color:var(--mut);font-size:13px">1口${g.price}円あたりの期待値 約${Math.round(ev).toLocaleString('ja-JP')}円（還元率 約${(ev/g.price*100).toFixed(0)}%）${g.kind=='num'?'・ストレート、ボックス（数字が全部違う場合）とも同じ':''}</td></tr></tbody>`;
+}
+function renderHist(){
+ $('#hist').innerHTML=`<thead><tr><th class="r">回</th><th>当せん番号</th><th>最高等級</th><th class="r">その回の収支</th></tr></thead><tbody>${S.hist.map(h=>`<tr class="${h.hot?'hot':''}"><td class="r" data-l="回">${h.no}</td><td data-l="当せん番号">${h.w}</td><td data-l="最高等級">${h.top}</td><td class="r ${h.net>=0?'up':'dn'}" data-l="収支">${yen(h.net)}</td></tr>`).join('')||'<tr><td colspan="4" style="color:var(--mut)">まだ抽せんしていません</td></tr>'}</tbody>`;
+}
+const svg=$('#chart');
+function drawChart(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const s=S.series,n=s.length,L=W<520?52:72,R=16,Tp=20,B=30;
+ let lo=Math.min(0,...s),hi=Math.max(0,...s);if(hi-lo<1){hi+=1000;lo-=1000}
+ const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+ const x=i=>L+(n<2?0:i/(n-1))*(W-L-R),y=v=>Tp+(hi-v)/(hi-lo)*(H-Tp-B);
+ const stepN=Math.max(1,Math.ceil(n/(W-L-R)));let d='';
+ for(let i=0;i<n;i+=stepN)d+=(d?'L':'M')+x(i).toFixed(1)+','+y(s[i]).toFixed(1);
+ d+='L'+x(n-1).toFixed(1)+','+y(s[n-1]).toFixed(1);
+ const fmt=v=>Math.abs(v)>=1e8?(v/1e8).toFixed(1)+'億':Math.abs(v)>=1e4?Math.round(v/1e4)+'万':Math.round(v)+'';
+ const ticks=[hi-pad,(hi+lo)/2,lo+pad];const lastV=s[n-1],col=lastV>=0?'var(--plus)':'var(--minus)';
+ svg.innerHTML=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)" stroke-dasharray="4 4"/>
+ ${ticks.map(t=>`<text x="${L-8}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('')}
+ <text x="${L-8}" y="${y(0)+4}" text-anchor="end" style="fill:var(--ink)">0</text>
+ <path d="${d}L${x(n-1)},${y(0)}L${L},${y(0)}Z" fill="${col}" opacity=".14"/>
+ <path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>
+ <circle cx="${x(n-1)}" cy="${y(lastV)}" r="5" fill="${col}"/>
+ <text x="${L}" y="${H-8}">0回</text><text x="${W-R}" y="${H-8}" text-anchor="end">${(n-1).toLocaleString('ja-JP')}回</text>`;
+ $('#chartT').textContent=S.draws?`収支の推移：${S.draws.toLocaleString('ja-JP')}回で${yen(lastV)}`:'収支の推移';
+}
+const ro=new ResizeObserver(drawChart);ro.observe(svg);
+
+function renderPick(){
+ const g=G[st.game];let h='';
+ if(g.kind=='loto'){
+  h=`<div class="pk"><span>${st.mode=='fixed'?'A口目の番号':'番号（固定モードで使用）'}：<b>${st.manual.length}/${g.pick}</b>${st.cnt>1?'　B口目以降はおまかせ':''}</span><span class="btns"><button class="btn" id="auto">おまかせ</button><button class="btn" id="clr">クリア</button></span></div><div class="grid" id="grid">${Array.from({length:g.max},(_,i)=>`<button aria-pressed="${st.manual.includes(i+1)}" data-n="${i+1}">${i+1}</button>`).join('')}</div>`;
+ }else if(g.kind=='bingo'){
+  if(st.manual.length!=8)st.manual=Array(8).fill(0);
+  h=`<div class="pk"><span>A口目のカード（各マス5つから1つ）</span><span class="btns"><button class="btn" id="auto">おまかせ</button><button class="btn" id="clr">クリア</button></span></div><div class="bpick">${[0,1,2,3,4,5,6,7,8].map(c=>{if(c==4)return'<div class="bfree">FREE</div>';const i=BC.indexOf(c);return`<select data-i="${i}" aria-label="マス${i+1}"><option value="0">${i*5+1}〜${i*5+5}</option>${[1,2,3,4,5].map(k=>`<option value="${i*5+k}" ${st.manual[i]==i*5+k?'selected':''}>${i*5+k}</option>`).join('')}</select>`}).join('')}</div>${st.mode=='fixed'&&!st.manual.every(x=>x)?'<p class="note" style="margin-top:6px">全マス選ぶとA口目に使います（未完成ならおまかせ）</p>':''}`;
+ }else if(g.kind=='num'){
+  h=`<div class="row"><label>A口目の数字（${g.dg}桁）<input id="dig" inputmode="numeric" maxlength="${g.dg}" pattern="\\d*" placeholder="例 ${g.dg==3?'382':'5071'}" value="${st.digits.slice(0,g.dg)}"></label><label>申込タイプ<select id="nt"><option value="S">ストレート</option><option value="B">ボックス</option></select></label></div>`;
+ }else{
+  h=`<label>買い方<select id="jt"><option value="ren">連番（10枚続き番号）</option><option value="bara">バラ（下1桁0〜9がそろう）</option></select></label><p class="note" style="margin-top:6px">1組〜200組・100000〜199999番の2000万枚から1等1本の想定です。</p>`;
+ }
+ $('#pick').innerHTML=h;
+ const gr=$('#grid');if(gr)gr.onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,i=st.manual.indexOf(n);if(i>=0)st.manual.splice(i,1);else if(st.manual.length<g.pick)st.manual.push(n);changed()};
+ const au=$('#auto');if(au)au.onclick=()=>{st.manual=g.kind=='bingo'?bingoNums():sample(g.max,g.pick);changed()};
+ const cl=$('#clr');if(cl)cl.onclick=()=>{st.manual=g.kind=='bingo'?Array(8).fill(0):[];changed()};
+ document.querySelectorAll('.bpick select').forEach(el=>el.onchange=()=>{st.manual[+el.dataset.i]=+el.value;changed()});
+ const dg=$('#dig');if(dg)dg.oninput=()=>{dg.value=dg.value.replace(/\D/g,'');st.digits=dg.value;fixedT=null;save();if(!last)renderBoard(false)};
+ const nt=$('#nt');if(nt){nt.value=st.ntype;nt.onchange=()=>{st.ntype=nt.value;fixedT=null;save();renderBoard(false)}}
+ const jt=$('#jt');if(jt){jt.value=st.jtype;jt.onchange=()=>{st.jtype=jt.value;fixedT=null;save();renderBoard(false)}}
+}
+function changed(){fixedT=null;save();renderPick();renderBoard(false)}
+function showSpeed(){document.querySelectorAll('#speed button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==st.speed));$('#spR').value=st.speed;if(document.activeElement!==$('#spN'))$('#spN').value=st.speed;$('#gameInfo').textContent=`${G[st.game].name}・1口${G[st.game].price}円・${st.speed}倍速`}
+function renderCtrl(){
+ const g=G[st.game];
+ $('#tabs').innerHTML=Object.entries(G).map(([k,v])=>`<button role="tab" aria-selected="${k==st.game}" data-g="${k}">${v.name}<small>${v.sub}</small></button>`).join('');
+ showSpeed();
+ if(!g.cnts.includes(st.cnt))st.cnt=g.cnts[0];
+ $('#cnt').innerHTML=g.cnts.map(c=>`<option value="${c}">${c}${g.kind=='jumbo'?'枚':'口'}（${yenA(c*g.price)}）</option>`).join('');$('#cnt').value=st.cnt;
+ $('#mode').value=st.mode;$('#budget').value=st.budget;$('#stop1').checked=st.stop1;
+ renderPick();
+}
+function renderAll(anim){renderBoard(anim);renderStats();renderPrize();renderHist();drawChart();note=''}
+
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.g==st.game)return;stop();st.game=b.dataset.g;st.manual=[];st.digits='';fixedT=null;S=fresh();last=null;save();renderCtrl();renderAll(false)};
+function setSpeed(v){st.speed=Math.min(100,Math.max(1,Math.round(v*2)/2));save();showSpeed();if(running){clearTimeout(timer);timer=setTimeout(tick,cycle())}}
+$('#spR').oninput=e=>setSpeed(+e.target.value);
+$('#spN').onchange=e=>{setSpeed(+e.target.value||1);e.target.value=st.speed};
+$('#speed').onclick=e=>{const b=e.target.closest('button');if(!b)return;setSpeed(+b.dataset.s)};
+$('#run').onclick=start;
+$('#one').onclick=()=>{stop();step();renderAll(true)};
+$('#hund').onclick=()=>{stop();for(let i=0;i<100;i++){if(step()!==true)break}renderAll(true)};
+$('#cnt').onchange=e=>{st.cnt=+e.target.value;fixedT=null;save();renderPick();if(!last)renderBoard(false)};
+$('#mode').onchange=e=>{st.mode=e.target.value;fixedT=null;save();renderPick();renderBoard(false)};
+$('#budget').onchange=e=>{st.budget=Math.max(0,+e.target.value||0);save()};
+$('#stop1').onchange=e=>{st.stop1=e.target.checked;save()};
+$('#reset').onclick=()=>{stop();S=fresh();last=null;fixedT=null;renderAll(false)};
+document.addEventListener('keydown',e=>{if(e.code=='Space'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();start()}});
+
+S=fresh();
+{const sb=st.budget,s1=st.stop1;st.budget=0;st.stop1=false;for(let i=0;i<52;i++)step();st.budget=sb;st.stop1=s1}
+renderCtrl();renderAll(false);
+}
+</script>
+</body></html>

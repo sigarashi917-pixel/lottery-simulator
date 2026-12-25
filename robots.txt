@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sigarashi917-pixel.github.io/lottery-simulator/sitemap.xml
